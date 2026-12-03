@@ -1,0 +1,287 @@
+[
+ {
+  "name": "ea_cmp_0039",
+  "frames": 73,
+  "fps": 24.0,
+  "cells": {
+   "input": {
+    "video": "assets/video/ea_cmp_0039/input.mp4",
+    "poster": "assets/video/ea_cmp_0039/input.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ea": {
+    "video": "assets/video/ea_cmp_0039/ea.mp4",
+    "poster": "assets/video/ea_cmp_0039/ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ours": {
+    "video": "assets/video/ea_cmp_0039/ours.mp4",
+    "poster": "assets/video/ea_cmp_0039/ours.webp",
+    "w": 704,
+    "h": 384
+   },
+   "map": {
+    "video": "assets/video/ea_cmp_0039/map.mp4",
+    "poster": "assets/video/ea_cmp_0039/map.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ea": {
+    "video": "assets/video/ea_cmp_0039/diff_ea.mp4",
+    "poster": "assets/video/ea_cmp_0039/diff_ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ours": {
+    "video": "assets/video/ea_cmp_0039/diff_ours.mp4",
+    "poster": "assets/video/ea_cmp_0039/diff_ours.webp",
+    "w": 704,
+    "h": 384
+   }
+  },
+  "info": {
+   "ea": {
+    "t_dit": 5.2574,
+    "tflops": 1338.11
+   },
+   "ours": {
+    "t_dit": 2.386,
+    "tflops": 450.2,
+    "support": 0.2708333333333333
+   }
+  },
+  "prompt": "Add a tall green potted cactus standing on the kitchen counter to the right of the bowl.",
+  "group": "ditto",
+  "seed": 265089132
+ },
+ {
+  "name": "ea_0076",
+  "frames": 73,
+  "fps": 24.0,
+  "cells": {
+   "input": {
+    "video": "assets/video/ea_0076/input.mp4",
+    "poster": "assets/video/ea_0076/input.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ea": {
+    "video": "assets/video/ea_0076/ea.mp4",
+    "poster": "assets/video/ea_0076/ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ours": {
+    "video": "assets/video/ea_0076/ours.mp4",
+    "poster": "assets/video/ea_0076/ours.webp",
+    "w": 704,
+    "h": 384
+   },
+   "map": {
+    "video": "assets/video/ea_0076/map.mp4",
+    "poster": "assets/video/ea_0076/map.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ea": {
+    "video": "assets/video/ea_0076/diff_ea.mp4",
+    "poster": "assets/video/ea_0076/diff_ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ours": {
+    "video": "assets/video/ea_0076/diff_ours.mp4",
+    "poster": "assets/video/ea_0076/diff_ours.webp",
+    "w": 704,
+    "h": 384
+   }
+  },
+  "info": {
+   "ea": {
+    "t_dit": 5.2573,
+    "tflops": 1338.11
+   },
+   "ours": {
+    "t_dit": 1.869,
+    "tflops": 337.49,
+    "support": 0.09128787878787879
+   }
+  },
+  "prompt": "Add a round ceramic bowl resting on the floor in front of the sofa.",
+  "group": "ditto",
+  "seed": 858457283
+ },
+ {
+  "name": "waymo207_police",
+  "frames": 73,
+  "fps": 24.0,
+  "cells": {
+   "input": {
+    "video": "assets/video/waymo207_police/input.mp4",
+    "poster": "assets/video/waymo207_police/input.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ea": {
+    "video": "assets/video/waymo207_police/ea.mp4",
+    "poster": "assets/video/waymo207_police/ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ours": {
+    "video": "assets/video/waymo207_police/ours.mp4",
+    "poster": "assets/video/waymo207_police/ours.webp",
+    "w": 704,
+    "h": 384
+   },
+   "map": {
+    "video": "assets/video/waymo207_police/map.mp4",
+    "poster": "assets/video/waymo207_police/map.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ea": {
+    "video": "assets/video/waymo207_police/diff_ea.mp4",
+    "poster": "assets/video/waymo207_police/diff_ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ours": {
+    "video": "assets/video/waymo207_police/diff_ours.mp4",
+    "poster": "assets/video/waymo207_police/diff_ours.webp",
+    "w": 704,
+    "h": 384
+   }
+  },
+  "info": {
+   "ea": {
+    "t_dit": 5.2673,
+    "tflops": 1338.11
+   },
+   "ours": {
+    "t_dit": 1.881,
+    "tflops": 333.73,
+    "support": 0.08522727272727272
+   }
+  },
+  "prompt": "Add a police car with flashing lights driving forward in the middle lane away from the camera.",
+  "group": "waymo",
+  "seed": 1435805412
+ },
+ {
+  "name": "waymo207_wet",
+  "frames": 73,
+  "fps": 24.0,
+  "cells": {
+   "input": {
+    "video": "assets/video/waymo207_wet/input.mp4",
+    "poster": "assets/video/waymo207_wet/input.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ea": {
+    "video": "assets/video/waymo207_wet/ea.mp4",
+    "poster": "assets/video/waymo207_wet/ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ours": {
+    "video": "assets/video/waymo207_wet/ours.mp4",
+    "poster": "assets/video/waymo207_wet/ours.webp",
+    "w": 704,
+    "h": 384
+   },
+   "map": {
+    "video": "assets/video/waymo207_wet/map.mp4",
+    "poster": "assets/video/waymo207_wet/map.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ea": {
+    "video": "assets/video/waymo207_wet/diff_ea.mp4",
+    "poster": "assets/video/waymo207_wet/diff_ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ours": {
+    "video": "assets/video/waymo207_wet/diff_ours.mp4",
+    "poster": "assets/video/waymo207_wet/diff_ours.webp",
+    "w": 704,
+    "h": 384
+   }
+  },
+  "info": {
+   "ea": {
+    "t_dit": 5.249,
+    "tflops": 1338.11
+   },
+   "ours": {
+    "t_dit": 2.584,
+    "tflops": 580.8,
+    "support": 0.4734848439693451
+   }
+  },
+  "prompt": "Make the road surface wet like after rain, with puddles reflecting the sky.",
+  "group": "waymo",
+  "seed": 3
+ },
+ {
+  "name": "waymo207_sky",
+  "frames": 73,
+  "fps": 24.0,
+  "cells": {
+   "input": {
+    "video": "assets/video/waymo207_sky/input.mp4",
+    "poster": "assets/video/waymo207_sky/input.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ea": {
+    "video": "assets/video/waymo207_sky/ea.mp4",
+    "poster": "assets/video/waymo207_sky/ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "ours": {
+    "video": "assets/video/waymo207_sky/ours.mp4",
+    "poster": "assets/video/waymo207_sky/ours.webp",
+    "w": 704,
+    "h": 384
+   },
+   "map": {
+    "video": "assets/video/waymo207_sky/map.mp4",
+    "poster": "assets/video/waymo207_sky/map.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ea": {
+    "video": "assets/video/waymo207_sky/diff_ea.mp4",
+    "poster": "assets/video/waymo207_sky/diff_ea.webp",
+    "w": 704,
+    "h": 384
+   },
+   "diff_ours": {
+    "video": "assets/video/waymo207_sky/diff_ours.mp4",
+    "poster": "assets/video/waymo207_sky/diff_ours.webp",
+    "w": 704,
+    "h": 384
+   }
+  },
+  "info": {
+   "ea": {
+    "t_dit": 5.241,
+    "tflops": 1338.11
+   },
+   "ours": {
+    "t_dit": 3.016,
+    "tflops": 645.58,
+    "support": 0.5719696879386902
+   }
+  },
+  "prompt": "Change the sky to an evening sky at sunset.",
+  "group": "waymo",
+  "seed": 2
+ }
+]

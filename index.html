@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revelio: Fantastic Tokens and Where to Edit Them</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"><div class="wrap">
+  <span class="brand">Revelio</span>
+  <nav>
+    <a href="#glance">Overview</a><a href="#locality">Observation</a><a href="#method">Method</a>
+    <a href="#where">Edit maps</a><a href="#preserve">Comparisons</a>
+    <a href="#multiturn">Multi-turn</a><a href="#control">Map control</a><a href="#video">Video</a><a href="#bibtex">BibTeX</a>
+  </nav>
+  <span class="sp"></span>
+</div></div>
+
+<div class="wrap">
+<header class="hero" id="glance">
+  <h1><i>Fantastic Tokens and Where to Edit Them</i></h1>
+  <p class="sub">Fast, Faithful Editing with Sparse Edit Maps</p>
+  <div class="authors"><span class="author"><a href="https://chih-hao-lin.github.io/" target="_blank" rel="noopener">Chih-Hao Lin</a><sup>1</sup></span><span class="author"><a href="https://www.jh5442.com/" target="_blank" rel="noopener">Jin Huang</a><sup>2*</sup></span><span class="author"><a href="https://resume.haoxiang.org/" target="_blank" rel="noopener">Haoxiang Li</a><sup>3*</sup></span><span class="author"><a href="https://shenlong.web.illinois.edu/" target="_blank" rel="noopener">Shenlong Wang</a><sup>1</sup></span></div>
+  <div class="affils"><span><sup>1</sup>University of Illinois Urbana-Champaign</span><span><sup>2</sup>Pixocial</span><span><sup>3</sup>Inspiren</span></div>
+  <div class="note"><sup>*</sup>Work done at Pixocial</div>
+  <div class="links"><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-solid fa-file-pdf"></i><span>Paper</span></a><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-brands fa-github"></i><span>Code</span></a><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Demo</span></a><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-solid fa-cube"></i><span>Model</span></a></div>
+  <div class="tldr"><b>tl;dr:</b> Not all tokens should be regenerated.<br>Local edit lives in a few latent tokens.</div>
+  <div data-viewer="teaser"></div>
+  <figure class="intro"><video controls preload="metadata" playsinline poster="assets/intro/intro_poster.webp" src="assets/intro/intro.mp4" aria-label="Narrated intro video"></video><figcaption>Intro video (3 min, with narration)</figcaption></figure>
+</header>
+
+<section id="locality">
+  <h2>Does a local edit need every token?</h2>
+  <div data-viewer="motive"></div>
+  <p class="obs"><b>Observation.</b> The base editor (FLUX.2 [klein] 9B) regenerates every latent token, so the whole
+    image changes slightly. The pasted result keeps the edit, and outside the box it differs from the input about as
+    much as encoding and decoding the input alone. A local edit lives in a few local latent tokens.</p>
+</section>
+
+<section id="method">
+  <h2>Two questions: 1. Where to edit? 2. How to edit only there?</h2>
+  <figure class="method"><div class="m-stage"><video id="methodvid" muted loop autoplay playsinline preload="auto"
+    aria-label="Method overview animation"></video></div><figcaption>Overview. Top left: map prediction.
+    Bottom: sparse token editing (orange grids: copied tokens, blue: edited tokens). Top right: a standard DiT
+    processes every reference and output token. Hover over the animation to pause.</figcaption></figure>
+</section>
+
+<section id="where">
+  <h2>Where should be edited?</h2>
+  <h3>The map depends on the instruction …</h3>
+  <div data-viewer="diverse"></div>
+
+  <h3>… and it depends on the noise</h3>
+  <div data-viewer="seeds"></div>
+
+  <h3>Whose map is closer to human annotation? (MagicBrush)</h3>
+  <div data-viewer="magicbrush"></div>
+</section>
+
+<section id="preserve">
+  <h2>Precise and Efficient Editing</h2>
+  <div data-viewer="qual"></div>
+</section>
+
+<!-- Numbers section (tables + "smaller edits" plots) hidden for now; renderTables/renderCharts skip it when absent.
+<section id="numbers">
+  <h2>How much faster, and at what cost?</h2>
+  <p>Quality is judged by GPT-4o (ImgEdit-Bench protocol; KontextBench: VIEScore SC / PQ / O). Preservation: the
+    share of pixels left unedited and the PSNR of those pixels against the input. Efficiency: DiT time, TFLOPs and
+    speed-up over the base model; GM is the geometric mean of per-item speed-ups. Bold: best, underline: second.</p>
+  <div id="tables"></div>
+  <h3>Smaller edits, larger gains</h3>
+  <p>ImgEdit-Bench items (Klein-9B backbone) grouped by the unedited share of the frame (right = smaller edit);
+    each point is the mean over a 5% interval. Hover for values.</p>
+  <div class="legend" id="legend-bins"></div>
+  <div class="charts" id="charts-bins"></div>
+</section>
+-->
+
+<section id="multiturn">
+  <h2>Multi-turn Editing: what happens after tens of edits?</h2>
+  <div data-viewer="multiturn"></div>
+  <div class="legend" id="legend-turns"></div>
+  <div class="charts" id="charts-turns"></div>
+  <p class="small">Mean over the 10 sessions of the multi-turn study (KontextBench images, 20 local instructions each).
+    (a) Quality: GPT-4o, ImgEdit-Bench protocol on the source, the current result and all instructions so far.
+    (b) Preservation of the unedited regions against the source (GPT-4o, 0–10). (c) DiT FLOPs speed-up of each turn.
+    Hover a chart for the values at a turn, best first.</p>
+</section>
+
+<section id="control">
+  <h2>Controllable Map-guided Editing</h2>
+  <div data-viewer="control"></div>
+</section>
+
+<section id="video">
+  <h2>Sparse Video Editing</h2>
+  <div data-viewer="video"></div>
+</section>
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib"><button class="copy" title="Copy to the clipboard">Copy</button><pre>@article{lin2026fantastic,
+  title   = {Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps},
+  author  = {Lin, Chih-Hao and Huang, Jin and Li, Haoxiang and Wang, Shenlong},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre></div>
+</section>
+
+<section id="refs">
+  <h2>References</h2>
+  <ol class="refs"><li>Black Forest Labs. <span class="rt"><a href="https://bfl.ai/blog/flux-2" target="_blank" rel="noopener">FLUX.2: Frontier Visual Intelligence</a></span>. 2025. <span class="rw">(FLUX.2 [klein] 9B, base model)</span></li><li>Black Forest Labs, S. Batifol, A. Blattmann, F. Boesel, et al. <span class="rt"><a href="https://arxiv.org/abs/2506.15742" target="_blank" rel="noopener">FLUX.1 Kontext: Flow Matching for In-Context Image Generation and Editing in Latent Space</a></span>. arXiv:2506.15742, 2025. <span class="rw">(FLUX.1 Kontext [dev], base model)</span></li><li>A. P. dos Anjos. <span class="rt"><a href="https://huggingface.co/Alissonerdx/EditAnything" target="_blank" rel="noopener">Edit Anything LoRAs</a></span>. Hugging Face, 2026. <span class="rw">(EditAnything, video base model)</span></li><li>Y. HaCohen, B. Brazowski, N. Chiprut, Y. Bitterman, et al. <span class="rt"><a href="https://arxiv.org/abs/2601.03233" target="_blank" rel="noopener">LTX-2: Efficient Joint Audio-Visual Foundation Model</a></span>. arXiv:2601.03233, 2026. <span class="rw">(LTX-2, the backbone of EditAnything)</span></li><li>P. Chen, X. Zeng, M. Zhao, M. Shen, P. Ye, B. Xiang, Z. Wang, W. Cheng, G. Yu, T. Chen. <span class="rt">RegionE: Adaptive Region-Aware Generation for Efficient Image Editing</span>. ICLR 2026. <span class="rw">(RegionE, baseline)</span></li><li>Z. Qin, Z. Tan, Z. Wang, S. Liu, X. Wang. <span class="rt">SpotEdit: Selective Region Editing in Diffusion Transformers</span>. CVPR 2026. <span class="rw">(SpotEdit, baseline)</span></li></ol>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p>Benchmarks: ImgEdit-Bench, KontextBench, MagicBrush, EditAnything / Ditto, Waymo Open Dataset.</p>
+  <details class="sources"><summary>Demo photographs and paintings: Wikimedia Commons (sources and licenses)</summary>
+    <table id="credits"></table></details>
+</div></footer>
+
+<div id="lb"><button class="x" title="Close (Esc)">×</button><div class="lbwrap" id="lbw"></div><div class="cap" id="lbc"></div><div id="lbk"></div></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
