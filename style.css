@@ -42,6 +42,7 @@ header.hero{padding:56px 0 24px}
 .hero sup{font-size:.62em;line-height:0;margin-left:1px}
 .hero .note{font-size:13px;color:var(--ink-3);margin-top:4px}
 .hero .note sup{font-size:.9em;vertical-align:.15em;margin-right:1px}
+.hero .note span+span{margin-left:16px}
 .hero .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 22px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:2.5em;padding:0 1.15em;border-radius:9999px;
   background:#363636;border:1px solid #4a4944;color:#fff;font:500 16px var(--sans);text-decoration:none;
@@ -243,6 +244,7 @@ ol.refs .rt{color:var(--ink)}
 ol.refs .rw{color:var(--ink-3)}
 ol.refs a{color:var(--ink-2);text-underline-offset:3px;text-decoration-color:var(--line)}
 ol.refs a:hover{color:var(--ink)}
+p.ack{max-width:900px;font-size:14.5px;color:var(--ink-2)}
 .bib{position:relative;margin:12px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 .bib pre{margin:0;padding:16px 18px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--ink)}
 .bib .copy{position:absolute;top:10px;right:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);

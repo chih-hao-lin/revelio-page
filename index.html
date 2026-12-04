@@ -23,9 +23,9 @@
 <header class="hero" id="glance">
   <h1><i>Fantastic Tokens and Where to Edit Them</i></h1>
   <p class="sub">Fast, Faithful Editing with Sparse Edit Maps</p>
-  <div class="authors"><span class="author"><a href="https://chih-hao-lin.github.io/" target="_blank" rel="noopener">Chih-Hao Lin</a><sup>1</sup></span><span class="author"><a href="https://www.jh5442.com/" target="_blank" rel="noopener">Jin Huang</a><sup>2*</sup></span><span class="author"><a href="https://resume.haoxiang.org/" target="_blank" rel="noopener">Haoxiang Li</a><sup>3*</sup></span><span class="author"><a href="https://shenlong.web.illinois.edu/" target="_blank" rel="noopener">Shenlong Wang</a><sup>1</sup></span></div>
-  <div class="affils"><span><sup>1</sup>University of Illinois Urbana-Champaign</span><span><sup>2</sup>Pixocial</span><span><sup>3</sup>Inspiren</span></div>
-  <div class="note"><sup>*</sup>Work done at Pixocial</div>
+  <div class="authors"><span class="author"><a href="https://chih-hao-lin.github.io/" target="_blank" rel="noopener">Chih-Hao Lin</a><sup>1</sup></span><span class="author"><a href="https://www.jh5442.com/" target="_blank" rel="noopener">Jin Huang</a><sup>2†</sup></span><span class="author"><a href="https://resume.haoxiang.org/" target="_blank" rel="noopener">Haoxiang Li</a><sup>2*</sup></span><span class="author"><a href="https://shenlong.web.illinois.edu/" target="_blank" rel="noopener">Shenlong Wang</a><sup>1</sup></span></div>
+  <div class="affils"><span><sup>1</sup>University of Illinois Urbana-Champaign</span><span><sup>2</sup>Pixocial</span></div>
+  <div class="note"><span><sup>†</sup>Now at Zeromatter</span><span><sup>*</sup>Now at Inspiren</span></div>
   <div class="links"><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-solid fa-file-pdf"></i><span>Paper</span></a><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-brands fa-github"></i><span>Code</span></a><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Demo</span></a><a class="btn soon" href="#" aria-disabled="true" title="Coming soon"><i class="fa-solid fa-cube"></i><span>Model</span></a></div>
   <div class="tldr"><b>tl;dr:</b> Not all tokens should be regenerated.<br>Local edit lives in a few latent tokens.</div>
   <div data-viewer="teaser"></div>
@@ -35,7 +35,7 @@
 <section id="locality">
   <h2>Does a local edit need every token?</h2>
   <div data-viewer="motive"></div>
-  <p class="obs"><b>Observation.</b> The base editor (FLUX.2 [klein] 9B) regenerates every latent token, so the whole
+  <p class="obs"><b>Observation.</b> The base editor (Klein-9B) regenerates every latent token, so the whole
     image changes slightly. The pasted result keeps the edit, and outside the box it differs from the input about as
     much as encoding and decoding the input alone. A local edit lives in a few local latent tokens.</p>
 </section>
@@ -68,7 +68,7 @@
 <!-- Numbers section (tables + "smaller edits" plots) hidden for now; renderTables/renderCharts skip it when absent.
 <section id="numbers">
   <h2>How much faster, and at what cost?</h2>
-  <p>Quality is judged by GPT-4o (ImgEdit-Bench protocol; KontextBench: VIEScore SC / PQ / O). Preservation: the
+  <p>Quality is judged by GPT-4o (ImgEdit-Bench protocol; Kontext-Bench: VIEScore SC / PQ / O). Preservation: the
     share of pixels left unedited and the PSNR of those pixels against the input. Efficiency: DiT time, TFLOPs and
     speed-up over the base model; GM is the geometric mean of per-item speed-ups. Bold: best, underline: second.</p>
   <div id="tables"></div>
@@ -85,7 +85,7 @@
   <div data-viewer="multiturn"></div>
   <div class="legend" id="legend-turns"></div>
   <div class="charts" id="charts-turns"></div>
-  <p class="small">Mean over the 10 sessions of the multi-turn study (KontextBench images, 20 local instructions each).
+  <p class="small">Mean over the 10 sessions of the multi-turn study (Kontext-Bench images, 20 local instructions each).
     (a) Quality: GPT-4o, ImgEdit-Bench protocol on the source, the current result and all instructions so far.
     (b) Preservation of the unedited regions against the source (GPT-4o, 0–10). (c) DiT FLOPs speed-up of each turn.
     Hover a chart for the values at a turn, best first.</p>
@@ -112,12 +112,17 @@
 
 <section id="refs">
   <h2>References</h2>
-  <ol class="refs"><li>Black Forest Labs. <span class="rt"><a href="https://bfl.ai/blog/flux-2" target="_blank" rel="noopener">FLUX.2: Frontier Visual Intelligence</a></span>. 2025. <span class="rw">(FLUX.2 [klein] 9B, base model)</span></li><li>Black Forest Labs, S. Batifol, A. Blattmann, F. Boesel, et al. <span class="rt"><a href="https://arxiv.org/abs/2506.15742" target="_blank" rel="noopener">FLUX.1 Kontext: Flow Matching for In-Context Image Generation and Editing in Latent Space</a></span>. arXiv:2506.15742, 2025. <span class="rw">(FLUX.1 Kontext [dev], base model)</span></li><li>A. P. dos Anjos. <span class="rt"><a href="https://huggingface.co/Alissonerdx/EditAnything" target="_blank" rel="noopener">Edit Anything LoRAs</a></span>. Hugging Face, 2026. <span class="rw">(EditAnything, video base model)</span></li><li>Y. HaCohen, B. Brazowski, N. Chiprut, Y. Bitterman, et al. <span class="rt"><a href="https://arxiv.org/abs/2601.03233" target="_blank" rel="noopener">LTX-2: Efficient Joint Audio-Visual Foundation Model</a></span>. arXiv:2601.03233, 2026. <span class="rw">(LTX-2, the backbone of EditAnything)</span></li><li>P. Chen, X. Zeng, M. Zhao, M. Shen, P. Ye, B. Xiang, Z. Wang, W. Cheng, G. Yu, T. Chen. <span class="rt">RegionE: Adaptive Region-Aware Generation for Efficient Image Editing</span>. ICLR 2026. <span class="rw">(RegionE, baseline)</span></li><li>Z. Qin, Z. Tan, Z. Wang, S. Liu, X. Wang. <span class="rt">SpotEdit: Selective Region Editing in Diffusion Transformers</span>. CVPR 2026. <span class="rw">(SpotEdit, baseline)</span></li></ol>
+  <ol class="refs"><li>Black Forest Labs. <span class="rt"><a href="https://bfl.ai/blog/flux-2" target="_blank" rel="noopener">FLUX.2: Frontier Visual Intelligence</a></span>. 2025. <span class="rw">(Klein-9B: FLUX.2 [klein] 9B, base model)</span></li><li>Black Forest Labs, S. Batifol, A. Blattmann, F. Boesel, et al. <span class="rt"><a href="https://arxiv.org/abs/2506.15742" target="_blank" rel="noopener">FLUX.1 Kontext: Flow Matching for In-Context Image Generation and Editing in Latent Space</a></span>. arXiv:2506.15742, 2025. <span class="rw">(Kontext: FLUX.1 Kontext [dev], base model)</span></li><li>A. P. dos Anjos. <span class="rt"><a href="https://huggingface.co/Alissonerdx/EditAnything" target="_blank" rel="noopener">Edit Anything LoRAs</a></span>. Hugging Face, 2026. <span class="rw">(EditAnything, video base model)</span></li><li>Y. HaCohen, B. Brazowski, N. Chiprut, Y. Bitterman, et al. <span class="rt"><a href="https://arxiv.org/abs/2601.03233" target="_blank" rel="noopener">LTX-2: Efficient Joint Audio-Visual Foundation Model</a></span>. arXiv:2601.03233, 2026. <span class="rw">(LTX-2, the backbone of EditAnything)</span></li><li>P. Chen, X. Zeng, M. Zhao, M. Shen, P. Ye, B. Xiang, Z. Wang, W. Cheng, G. Yu, T. Chen. <span class="rt">RegionE: Adaptive Region-Aware Generation for Efficient Image Editing</span>. ICLR 2026. <span class="rw">(RegionE, baseline)</span></li><li>Z. Qin, Z. Tan, Z. Wang, S. Liu, X. Wang. <span class="rt">SpotEdit: Selective Region Editing in Diffusion Transformers</span>. CVPR 2026. <span class="rw">(SpotEdit, baseline)</span></li></ol>
+</section>
+
+<section id="ack">
+  <h2>Acknowledgment</h2>
+  <p class="ack">This project is supported by NSF Awards 2331878, 2340254, 2312102, 2414227, and 2404385. We greatly appreciate the NCSA for providing computing resources, and Airbrush (Pixocial) for the gifts.</p>
 </section>
 </div>
 
 <footer><div class="wrap">
-  <p>Benchmarks: ImgEdit-Bench, KontextBench, MagicBrush, EditAnything / Ditto, Waymo Open Dataset.</p>
+  <p>Benchmarks: ImgEdit-Bench, Kontext-Bench, MagicBrush, EditAnything / Ditto, Waymo Open Dataset.</p>
   <details class="sources"><summary>Demo photographs and paintings: Wikimedia Commons (sources and licenses)</summary>
     <table id="credits"></table></details>
 </div></footer>

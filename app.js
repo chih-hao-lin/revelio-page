@@ -6,7 +6,7 @@ const KEYS = 'abcdefghijklmnopqrstuvwxyz';
 const $ = (q, el = document) => el.querySelector(q);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const get = path => path.split('.').reduce((o, k) => (o || {})[k], S);
-const SWATCH = {'Klein': 'var(--c-base)', 'FLUX.2': 'var(--c-base)', 'FLUX.1': 'var(--c-base)', 'Edit': 'var(--c-base)',
+const SWATCH = {'Klein': 'var(--c-base)', 'Kontext': 'var(--c-base)', 'FLUX.2': 'var(--c-base)', 'FLUX.1': 'var(--c-base)', 'Edit': 'var(--c-base)',
   'RegionE': 'var(--c-regione)', 'SpotEdit': 'var(--c-spotedit)', 'Revelio': 'var(--c-ours)'};
 const swatch = label => { for (const k in SWATCH) if (label.startsWith(k)) return SWATCH[k]; return null; };
 
@@ -34,7 +34,7 @@ class Carousel {
     this.sliding = false;  // a demo is sliding in: its frames start afterwards
     $('.c-thumbs', el).onclick = e => { const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.i) this.show(+b.dataset.i, +b.dataset.i < this.d ? -1 : 1); else this.show(this.d + +b.dataset.d, +b.dataset.d); };
-    D.forEach(d => d.frames.forEach(f => { (new Image()).src = f.src; }));      // preload every demo (small)
+    D.forEach(d => d.frames.forEach(f => { (new Image()).src = f.src || f.poster; }));   // preload every demo (video: its poster)
     new IntersectionObserver(es => es.forEach(e => { this.visible = e.isIntersecting; if (this.visible && !this.timer) this.schedule(); else if (!this.visible) { clearTimeout(this.timer); this.timer = null; this.vids().forEach(v => v.pause()); } })).observe(el);
     addEventListener('resize', () => this.fitPrompt());
     this.show(0, 0);
@@ -494,7 +494,7 @@ function renderTables() {
 }
 
 /* ------------------------------------------------------------------ charts (inline SVG, hover crosshair) */
-const SERIES = [['FLUX.2 [klein] 9B', 'var(--c-base)', 'square'], ['RegionE', 'var(--c-regione)', 'triangle'],
+const SERIES = [['Klein-9B', 'var(--c-base)', 'square'], ['RegionE', 'var(--c-regione)', 'triangle'],
   ['SpotEdit', 'var(--c-spotedit)', 'diamond'], ['Revelio (ours)', 'var(--c-ours)', 'circle']];
 function marker(shape, x, y, col) {
   const r = 4;
