@@ -49,6 +49,7 @@ header.hero{padding:56px 0 24px}
   transition:background .15s,border-color .15s}
 .btn:hover{background:#45443f;border-color:#5c5b55}
 .btn i{font-size:15px;width:1em;text-align:center}
+.btn i.emo{font-style:normal;line-height:1}
 .btn.soon{opacity:.55;cursor:default}
 .btn.soon:hover{background:#363636;border-color:#4a4944}
 figure.intro{max-width:960px;margin:26px auto 0;text-align:center}
